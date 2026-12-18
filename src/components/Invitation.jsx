@@ -15,7 +15,7 @@ export default function Invitation() {
         <div><span className="caps">Daughter of</span><b>Mr. P. Fredy</b><b>&amp; Mrs. T. Stella</b></div>
        </div>
        <div className="divider"><i></i><svg><use href="#orn" /></svg><i></i></div>
-       <div className="kd-names" data-r>Anishvin <span>&amp;</span> Rafna</div>
+       <div className="kd-names" data-r><em>Mr. Anishvin</em> <span>&amp;</span> <em>Ms. Rafna</em></div>
        <div className="kd" data-r style={{'--d': '.15s'}}>Keep the date free</div>
       </div>
      </div>

@@ -489,3 +489,5 @@ body.opened .hname .foil{animation:foil 7s ease-in-out 3.2s infinite alternate}
 
 /* bring the photo in while the envelope is still dissolving */
 .hp{transition:opacity 1.3s var(--ease) .2s,transform 1.7s cubic-bezier(.2,.8,.2,1.05) .2s}
+.kd-names em{font-style:normal;white-space:nowrap;display:block}
+.kd-names span{display:block;line-height:.7;margin:.08em 0 .12em}
