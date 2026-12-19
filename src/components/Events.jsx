@@ -22,7 +22,6 @@ export default function Events() {
        <div className="yr">2027</div>
        <div className="time">10 : 30 AM</div>
        <div className="venue"><b>St. Jude’s Church</b>Chinnathurai</div>
-       <a className="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding%20of%20Anishvin%20Paul%20%26%20Rafna%20Fredy&dates=20270115T050000Z/20270115T080000Z&location=St.%20Jude%27s%20Church%2C%20Chinnathurai&details=Holy%20Mass%20Wedding%20at%2010%3A30%20AM"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>Save the date</a>
       </article>
       <article className="card event" data-r="card" style={{'--d': '.15s'}}>
        <svg className="cgyp" aria-hidden="true"><use href="#gyp2" /></svg>

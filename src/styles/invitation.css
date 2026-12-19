@@ -272,7 +272,7 @@ body.opened .seal-gold{opacity:1;transform:rotate(10deg)}
 .inv-names{font-family:var(--script);font-size:clamp(46px,13vw,60px);line-height:1.1;margin:6px 0;padding:0 .2em}
 .inv-weds{font-family:var(--caps);font-size:11px;letter-spacing:.5em;color:var(--gold-d);display:flex;align-items:center;justify-content:center;gap:12px;margin:10px 0}
 .inv-weds::before,.inv-weds::after{content:"";width:34px;height:1px;background:var(--gold)}
-.kd-names{font-family:var(--caps);font-weight:600;font-size:clamp(21px,6vw,27px);letter-spacing:.12em;color:var(--ink);margin:10px 0 0}
+.kd-names{font-family:var(--caps);font-weight:600;font-size:clamp(18px,5.2vw,26px);letter-spacing:.12em;color:var(--ink);margin:10px 0 0}
 .kd-names span{font-family:var(--script);font-weight:400;color:var(--gold-d);font-size:1.6em;line-height:0;letter-spacing:0;margin:0 .2em;vertical-align:-.08em}
 .kd{font-family:var(--caps);font-size:12px;letter-spacing:.38em;padding-left:.38em;color:var(--gold-d);margin-top:10px;text-transform:uppercase}
 .verse{font-style:italic;font-weight:300;color:var(--ink2);font-size:18px;max-width:330px;margin:0 auto}
