@@ -15,7 +15,7 @@ import Petals from './components/Petals'
 import useMusic from './hooks/useMusic'
 import useReveal from './hooks/useReveal'
 import { prefersReducedMotion } from './utils/clipboard'
-import song from './assets/hosanna.m4a'
+import song from './assets/new-song.mp3'
 
 export default function App() {
   // closed → fading (intro fades out) → open (intro hidden, page live)
@@ -33,9 +33,26 @@ export default function App() {
     toastTimer.current = setTimeout(() => setToastOn(false), 2000)
   }, [])
 
+  // Start the song on the envelope screen. Browsers usually block sound until the guest
+  // interacts, so if autoplay is refused, start on the first tap/click/key anywhere.
+  const { play } = music
+  useEffect(() => {
+    const evts = ['pointerdown', 'touchend', 'click', 'keydown']
+    const stop = () => evts.forEach((e) => removeEventListener(e, tryPlay, true))
+    let busy = false
+    const tryPlay = () => {
+      if (busy) return
+      busy = true
+      play().then((ok) => { busy = false; if (ok) stop() })
+    }
+    evts.forEach((e) => addEventListener(e, tryPlay, true))
+    tryPlay()
+    return stop
+  }, [play])
+
   const open = () => {
     if (stage !== 'closed') return
-    music.play()
+    if (!music.playing) music.play()
     setStage('fading')
   }
 

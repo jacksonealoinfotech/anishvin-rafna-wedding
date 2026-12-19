@@ -1,4 +1,4 @@
-// Wedding invitation card: parents, couple, keep the date
+// Wedding invitation card: parents, couple
 export default function Invitation() {
   return (
     <section id="invite" style={{'paddingTop': '24px'}}>
@@ -10,13 +10,12 @@ export default function Invitation() {
        <div className="eyebrow" style={{'marginTop': '8px'}}>Wedding Invitation</div>
        <div className="divider"><i></i><svg><use href="#orn" /></svg><i></i></div>
        <div className="parents">
-        <div><span className="caps">Son of</span><b>Mr. P. Anparasan</b><b>&amp; Mrs. C. Mary Stella</b></div>
+        <div><span className="caps">Son of</span><b>Mr. P. Anparasan</b><b>Mrs. C. Mary Stella</b></div>
         <div className="sep"></div>
-        <div><span className="caps">Daughter of</span><b>Mr. P. Fredy</b><b>&amp; Mrs. T. Stella</b></div>
+        <div><span className="caps">Daughter of</span><b>Mr. P. Fredy</b><b>Mrs. T. Stella</b></div>
        </div>
        <div className="divider"><i></i><svg><use href="#orn" /></svg><i></i></div>
        <div className="kd-names" data-r><em>Mr. Anishvin</em> <span>&amp;</span> <em>Ms. Rafna</em></div>
-       <div className="kd" data-r style={{'--d': '.15s'}}>Keep the date free</div>
       </div>
      </div>
     </section>

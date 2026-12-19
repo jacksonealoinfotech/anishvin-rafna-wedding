@@ -35,8 +35,10 @@ export default function Venue({ toast }) {
   useEffect(() => () => clearTimeout(fadeTimer.current), [])
 
   const v = VENUES[shown]
-  const map = 'https://maps.google.com/maps?q=' + encodeURIComponent(v.address) + '&z=15&output=embed'
-  const dir = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(v.address)
+  const q = encodeURIComponent(v.mapQuery || v.address)
+  const map = 'https://maps.google.com/maps?q=' + q + '&z=15&output=embed'
+  // opens Google Maps with turn-by-turn directions from the guest's current location
+  const dir = 'https://www.google.com/maps/dir/?api=1&destination=' + q
 
   return (
     <section id="venue">
@@ -50,13 +52,18 @@ export default function Venue({ toast }) {
       </div>
       <div className="wrap">
         <div className="card map-card" data-r="card" style={{ '--d': '.25s' }}>
-          <div className="map-frame"><iframe id="mapf" title="Venue map" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src={map}></iframe></div>
+          <div className="map-frame">{v.address
+            ? <><iframe id="mapf" title="Venue map" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src={map} tabIndex={-1}></iframe>
+              <a className="map-tap" href={dir} target="_blank" rel="noopener" aria-label={'Directions to ' + (v.name || v.tab)}></a></>
+            : <div className="map-soon">Location coming soon</div>}</div>
           <div className="map-info" id="mapinfo" style={{ opacity: visible ? 1 : 0 }}>
-            <h3 id="vn">{v.name}</h3>
-            <p id="va">{v.address.replace(', Tamil Nadu', '')}</p>
+            <h3 id="vn">{v.name || v.tab}</h3>
+            {v.address && <p id="va">{v.address.replace(', Tamil Nadu', '')}</p>}
             <p className="when" id="vt">{v.when}</p>
+            {v.address && <>
             <a className="btn" id="dir" target="_blank" rel="noopener" href={dir}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>Directions</a>
             <button className="btn ghost" id="copy" onClick={() => copyText(v.address).then(() => toast('Address copied'), () => toast('Could not copy'))}>Copy address</button>
+            </>}
           </div>
         </div>
       </div>

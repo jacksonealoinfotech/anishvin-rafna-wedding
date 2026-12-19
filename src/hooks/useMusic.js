@@ -30,8 +30,8 @@ export default function useMusic(src) {
       if (!started) { started = true; try { a.currentTime = SONG_START } catch { /* not loaded yet */ } }
       a.volume = 0
       setPlaying(true)
-      a.play()?.catch(() => setPlaying(false))
       fadeTo(1, 1800)
+      return Promise.resolve(a.play()).then(() => true, () => { setPlaying(false); return false })
     }
     const pause = () => {
       setPlaying(false)

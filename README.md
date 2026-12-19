@@ -24,7 +24,7 @@ Most things you might change live in `src/config/wedding.js`:
 Other places:
 
 - Photo: `src/assets/couple.jpg`
-- Song: `src/assets/hosanna.m4a`
+- Song: `src/assets/new-song.mp3`
 - Styles: `src/styles/invitation.css`
 
 ## Structure

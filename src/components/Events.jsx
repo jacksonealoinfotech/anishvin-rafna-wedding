@@ -1,4 +1,10 @@
-// Holy Mass Wedding and Grand Reception cards
+import { VENUES } from '../config/wedding'
+
+// Holy Mass Wedding, Wedding Reception and Grand Reception cards
+const wr = VENUES.find((v) => v.tab === 'Wedding Reception')
+const wrCal = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Wedding Reception – Anishvin Paul & Rafna Fredy') +
+  '&dates=20270115T070000Z/20270115T100000Z' + (wr.address ? '&location=' + encodeURIComponent(wr.address) : '') + '&details=' + encodeURIComponent('Wedding Reception at 12:30 PM')
+
 export default function Events() {
   return (
     <section id="events" style={{'paddingTop': '20px'}}>
@@ -20,6 +26,18 @@ export default function Events() {
       </article>
       <article className="card event" data-r="card" style={{'--d': '.15s'}}>
        <svg className="cgyp" aria-hidden="true"><use href="#gyp2" /></svg>
+       <svg className="corner tl"><use href="#corner" /></svg><svg className="corner tr"><use href="#corner" /></svg><svg className="corner bl"><use href="#corner" /></svg><svg className="corner br"><use href="#corner" /></svg>
+       <svg className="ico" viewBox="0 0 54 54" fill="none" stroke="currentColor" strokeWidth="1.1" aria-hidden="true"><circle cx="21" cy="32" r="12" /><circle cx="33" cy="32" r="12" /><path d="M24 12l3-5 3 5-3 3z" /></svg>
+       <h3>Wedding Reception</h3>
+       <div className="sub">Celebrating the newly-weds</div>
+       <div className="dblock"><span className="side">Friday</span><span className="num">15</span><span className="side">January</span></div>
+       <div className="yr">2027</div>
+       <div className="time">12 : 30 PM</div>
+       <div className="venue">{wr.name ? <><b>{wr.name}</b>{wr.place}</> : <b>Venue to be announced</b>}</div>
+       <a className="btn" target="_blank" rel="noopener" href={wrCal}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>Save the date</a>
+      </article>
+      <article className="card event" data-r="card" style={{'--d': '.3s'}}>
+       <svg className="cgyp" aria-hidden="true"><use href="#gyp1" /></svg>
        <svg className="corner tl"><use href="#corner" /></svg><svg className="corner tr"><use href="#corner" /></svg><svg className="corner bl"><use href="#corner" /></svg><svg className="corner br"><use href="#corner" /></svg>
        <svg className="ico" viewBox="0 0 54 54" fill="none" stroke="currentColor" strokeWidth="1.1" aria-hidden="true"><path d="M18 6h8l-1 14a4 4 0 0 1-6 0z" /><path d="M22 22v20M17 42h10" /><path d="M30 10h8l-1 14a4 4 0 0 1-6 0z" /><path d="M34 26v20M29 46h10" /><path d="M26 4l2-2M30 6l3-1M27 9l3 0" opacity=".7" /></svg>
        <h3>Grand Reception</h3>
