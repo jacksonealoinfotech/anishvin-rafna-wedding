@@ -359,8 +359,8 @@ body.opened .seal-gold{opacity:1;transform:rotate(10deg)}
 .tabs button[aria-selected="true"]{color:#FFFDF8}
 .tabs .pill{position:absolute;top:4px;bottom:4px;border-radius:999px;background:linear-gradient(135deg,#4A3A2E,#2F241C);transition:left .5s cubic-bezier(.5,0,.2,1),width .5s cubic-bezier(.5,0,.2,1)}
 .map-card{padding:14px 14px 30px;width:100%}
-.map-frame{position:relative;border-radius:3px;overflow:hidden;aspect-ratio:4/3;background:var(--ivory2)}
-.map-frame iframe{position:absolute;left:0;top:-110px;width:100%;height:calc(100% + 110px);border:0;filter:sepia(.28) saturate(.85) contrast(.95)}
+.map-frame{position:relative;border-radius:3px;overflow:hidden;width:100%;height:0;padding-bottom:75%;background:var(--ivory2);isolation:isolate;transform:translateZ(0)}
+.map-frame iframe{position:absolute;left:0;top:-56px;display:block;width:100%;max-width:100%;height:calc(100% + 56px);border:0;filter:sepia(.28) saturate(.85) contrast(.95)}
 .map-tap{position:absolute;inset:0;z-index:1;cursor:pointer}
 .map-soon{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--caps);font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-d)}
 .map-frame::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(184,146,77,.4)}

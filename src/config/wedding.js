@@ -14,8 +14,8 @@ export const VENUES = [
     tab: 'Wedding',
     name: 'St. Jude’s Church',
     address: '747Q+GX2, Erayumanthurai - Pozhiyur Road, Thoothoor, Chinnathurai, Tamil Nadu 629176',
-    // optional: what the map and Directions search for (defaults to address); the plus code pins the exact spot
-    mapQuery: "St. Jude's Church, 747Q+GX2, Chinnathurai, Tamil Nadu 629176",
+    // optional: what the map and Directions search for (defaults to address); use the plain plus code + town so Google pins the exact spot
+    mapQuery: "747Q+GX2, Chinnathurai, Tamil Nadu 629176",
     when: 'Holy Mass Wedding · Fri, 15 Jan 2027 · 10:30 AM',
   },
   {
@@ -24,14 +24,14 @@ export const VENUES = [
     name: 'St. Jude’s Community Hall',
     place: 'Chinnathurai',
     address: '747R+66H, Thoothoor, Chinnathurai, Tamil Nadu 629176',
-    mapQuery: "St. Jude's Community Hall, 747R+66H, Chinnathurai, Tamil Nadu 629176",
+    mapQuery: "747R+66H, Chinnathurai, Tamil Nadu 629176",
     when: 'Wedding Reception · Fri, 15 Jan 2027 · 12:30 PM',
   },
   {
     tab: 'Reception',
     name: 'St. Antony’s Community Hall',
     address: '65FM+H2M, Enayam, Tamil Nadu 629193',
-    mapQuery: "St. Antony's Community Hall, 65FM+H2M, Enayam, Tamil Nadu 629193",
+    mapQuery: "65FM+H2M, Enayam, Tamil Nadu 629193",
     when: 'Grand Reception · Thu, 14 Jan 2027 · 3:30 – 8:30 PM',
   },
 ]

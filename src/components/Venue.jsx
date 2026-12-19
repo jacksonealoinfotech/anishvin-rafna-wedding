@@ -34,6 +34,22 @@ export default function Venue({ toast }) {
   }
   useEffect(() => () => clearTimeout(fadeTimer.current), [])
 
+  // Google's embedded map sizes itself once when it loads, so reload it when the box changes size
+  // (phone rotation, resizing the window) or it ends up drawn in a corner of the box.
+  const frame = useRef(null)
+  const [frameW, setFrameW] = useState(0)
+  useEffect(() => {
+    const el = frame.current
+    if (!el || !window.ResizeObserver) return
+    let t
+    const ro = new ResizeObserver(([e]) => {
+      clearTimeout(t)
+      t = setTimeout(() => setFrameW(Math.round(e.contentRect.width)), 250)
+    })
+    ro.observe(el)
+    return () => { ro.disconnect(); clearTimeout(t) }
+  }, [])
+
   const v = VENUES[shown]
   const q = encodeURIComponent(v.mapQuery || v.address)
   const map = 'https://maps.google.com/maps?q=' + q + '&z=15&output=embed'
@@ -52,8 +68,8 @@ export default function Venue({ toast }) {
       </div>
       <div className="wrap">
         <div className="card map-card" data-r="card" style={{ '--d': '.25s' }}>
-          <div className="map-frame">{v.address
-            ? <><iframe id="mapf" title="Venue map" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src={map} tabIndex={-1}></iframe>
+          <div className="map-frame" ref={frame}>{v.address
+            ? <><iframe key={map + '|' + frameW} id="mapf" title="Venue map" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src={map} tabIndex={-1}></iframe>
               <a className="map-tap" href={dir} target="_blank" rel="noopener" aria-label={'Directions to ' + (v.name || v.tab)}></a></>
             : <div className="map-soon">Location coming soon</div>}</div>
           <div className="map-info" id="mapinfo" style={{ opacity: visible ? 1 : 0 }}>
